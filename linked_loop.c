@@ -60,19 +60,31 @@ void create_loop(Node *node, NUM_TYPE select_data) {
 // 0 null link or only one node
 // 1 there is  a loop
 // 2 there is no loop / normal link
-int find_loop(Node *node) {
-    if (node == NULL || node->next == NULL)
-        return 0;
+Node* find_loop(Node *node) {
     Node *fast = node;
     Node *slow = node;
     // while (p != q) {   // If the link is not a loop,instead lead to a dead loop?
+    int num = 0;
     while (fast != NULL && fast->next != NULL) {
+        num++;
         slow = slow->next;
         fast = fast->next->next;
         if (fast == slow)
-            return 1;
+            break;
     }
-    return 2;
+
+    fast = node;
+    slow = node;
+    for (int i = 0; i < num; i++)
+    {
+        fast = fast->next;
+    }
+    while(fast != slow)
+    {
+        fast = fast->next;
+        slow = slow->next;
+    }    
+    return slow;
 }
 
 //void loop_entry(Node *node) {
@@ -93,7 +105,7 @@ int main() {
     create_loop(node,33);
     printf("................\n");
     // print_linked(node);
-    int signal = find_loop(node);
-    printf("%d", signal);
+    Node *signal = find_loop(node);
+    printf("%d", signal->data);
     return 0;
 }
