@@ -68,6 +68,28 @@ void read_node(Node* L)
     
 }
 
+void free_linked(Node** L)
+{
+    Node* head = *L;  // 维护一个头节点.
+    Node* cur = head;
+    Node* temp;
+    do {
+        temp = cur;
+        cur = cur->next;
+        free(temp);
+    }
+    while(cur != head);
+    *L = NULL;
+}
+
+void validate_free(Node** head)
+{
+    if (*head == NULL)
+        printf("NULL");
+    else
+        printf("wild pointer");
+}
+
 int main()
 {
     Node* head = linked_init();
@@ -78,5 +100,7 @@ int main()
     insert_tail(head, 11);
     printf("---------\n");
     read_node(head);  // 88 99 后面的每输出大概率在节点连接上出了问题 66 11  
+    free_linked(&head);
+    validate_free(&head);
     return 0;
 }
