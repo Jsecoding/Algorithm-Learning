@@ -15,6 +15,21 @@ void list_init(SeqList* L)
     L->length = 0;
 }
 
+// use malloc to initialize ElemType data.
+
+//typedef struct {
+//    ElemType *data;
+//    int length;
+//}SeqList;
+//
+//SeqList* list_init()
+//{
+//    SeqList* L = (SeqList*)malloc(sizeof(SeqList));
+//    L->data = (ElemType*)malloc(sizeof(ElemType) * MAXSIZE);
+//    L->length = 0;
+//    return L;
+//}
+
 int insert_head(SeqList* L, ElemType data)
 {
     if (L->length + 1 >= MAXSIZE)
@@ -76,8 +91,10 @@ void delete_elem(SeqList* L, int pos, ElemType* data)
 
 int main()
 {
-    SeqList L;  // 开辟栈内存
+//    SeqList* L = list_init(); 
+    SeqList L;       // 开辟栈内存,先有鸡还是先有蛋的问题
     list_init(&L);
+
     append_elem(&L, 11);
     append_elem(&L, 22);
     append_elem(&L, 33);
