@@ -21,6 +21,7 @@ void create_tree(BiTree *T, ElemType *arr)
 {
     ElemType weight = arr[idx++];  // 先赋值，再++
     // idx++只是变量值，arr[idx++]才是访问，才会越界
+    // 所有分支都碰到 -1，自然就结束了
     if (weight == -1)
     {
         *T = NULL;

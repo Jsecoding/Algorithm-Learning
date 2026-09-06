@@ -14,6 +14,8 @@ typedef TreeNode* BiTree;
 
 typedef struct queue {
     TreeNode **data;  // 在malloc开辟堆内存时，* MAXSIZE
+                      // 保存各个树节点的地址，而不是存放树节点的拷贝实体
+                      // **data、*data看具体场景来看
     int front;
     int rear;
 }Queue;
